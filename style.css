@@ -1,0 +1,144 @@
+/* Style général */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    color: #222;
+    transition: 0.5s;
+}
+
+/* En-tête */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background: #ffffff;
+}
+
+header h1 {
+    color: #007bff;
+}
+
+#theme-toggle {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    background: #007bff;
+    color: white;
+}
+
+/* Galerie */
+main {
+    padding: 50px 8%;
+    text-align: center;
+}
+
+main h2 {
+    margin-bottom: 35px;
+    font-size: 32px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* Cartes */
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.4s, box-shadow 0.4s;
+    opacity: 0;
+    animation: fadeIn 1s forwards;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.card h3 {
+    margin: 18px 0 10px;
+}
+
+.card p {
+    margin-bottom: 15px;
+    color: #666;
+}
+
+.card span {
+    display: block;
+    color: #007bff;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.card button {
+    padding: 12px 25px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.card button:hover {
+    background: #0056b3;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mode sombre */
+body.dark {
+    background: #121212;
+    color: white;
+}
+
+body.dark header,
+body.dark .card {
+    background: #252525;
+}
+
+body.dark .card p {
+    color: #ccc;
+}
+
+/* Responsive mobile */
+@media (max-width: 768px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
